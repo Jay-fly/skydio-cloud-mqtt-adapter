@@ -1,0 +1,18 @@
+services:
+  backend:
+    container_name: skydio-dock-adapter
+    image: skydio-dock-adapter
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: dockerfile
+    ports:
+      - "8050:8050"
+    env_file:
+      - .env
+    networks:
+      - skydio_dock_adapter_network
+
+networks:
+  skydio_dock_adapter_network:
+    driver: bridge
